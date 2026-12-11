@@ -1,0 +1,38 @@
+[gd_resource type="Theme" format=3 uid="uid://cm5hrsjn4rv50"]
+
+[ext_resource type="Texture2D" uid="uid://ctjco8aln640p" path="res://assets/Icons.png" id="1_ftne2"]
+[ext_resource type="FontFile" uid="uid://86bilq335tea" path="res://assets/ComicoroRu_0.ttf" id="2_4e0b2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2obg6"]
+atlas = ExtResource("1_ftne2")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ftne2"]
+texture = SubResource("AtlasTexture_2obg6")
+texture_margin_left = 4.0
+texture_margin_right = 4.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+region_rect = Rect2(3, 3, 10, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yyqgc"]
+atlas = ExtResource("1_ftne2")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_530h6"]
+texture = SubResource("AtlasTexture_yyqgc")
+region_rect = Rect2(2, 2, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1oaj"]
+atlas = ExtResource("1_ftne2")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k1131"]
+texture = SubResource("AtlasTexture_i1oaj")
+
+[resource]
+default_font = ExtResource("2_4e0b2")
+Button/styles/disabled = SubResource("StyleBoxTexture_ftne2")
+Button/styles/pressed = SubResource("StyleBoxTexture_530h6")
+LineEdit/styles/focus = SubResource("StyleBoxTexture_k1131")
+LineEdit/styles/normal = null

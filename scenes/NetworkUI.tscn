@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://dq5cjwjy14q5r"]
+
+[ext_resource type="Theme" uid="uid://cm5hrsjn4rv50" path="res://Themes/Line_Theme.tres" id="1_6vj5h"]
+[ext_resource type="Script" uid="uid://babwhax0xoyhl" path="res://scripts/network_ui.gd" id="1_gwic1"]
+[ext_resource type="PackedScene" uid="uid://dy8g5quy5ggx3" path="res://scenes/Player.tscn" id="2_7kytg"]
+[ext_resource type="Theme" uid="uid://cldyxih3r75x3" path="res://Themes/Button_Theme.tres" id="2_c3d4l"]
+
+[node name="NetworkUi" type="CanvasLayer" unique_id=934968889 node_paths=PackedStringArray("network_layer", "ip_input", "name_input")]
+script = ExtResource("1_gwic1")
+player_scene = ExtResource("2_7kytg")
+network_layer = NodePath(".")
+ip_input = NodePath("Menu/IPIinput")
+name_input = NodePath("Menu/NameInput")
+
+[node name="Menu" type="VBoxContainer" parent="." unique_id=32454920]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -34.5
+offset_top = -45.0
+offset_right = 34.5
+offset_bottom = 45.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NameInput" type="LineEdit" parent="Menu" unique_id=1113933473]
+layout_mode = 2
+theme = ExtResource("1_6vj5h")
+theme_override_font_sizes/font_size = 9
+placeholder_text = "Ваше имя"
+
+[node name="HostBtn" type="Button" parent="Menu" unique_id=346553766]
+custom_maximum_size = Vector2(-1, 20)
+layout_mode = 2
+theme = ExtResource("2_c3d4l")
+text = "Host"
+
+[node name="JoinBtn" type="Button" parent="Menu" unique_id=217232944]
+custom_maximum_size = Vector2(-1, 20)
+layout_mode = 2
+theme = ExtResource("2_c3d4l")
+text = "Join"
+
+[node name="IPIinput" type="LineEdit" parent="Menu" unique_id=669825124]
+custom_maximum_size = Vector2(69.075, -1)
+layout_mode = 2
+theme = ExtResource("1_6vj5h")
+theme_override_font_sizes/font_size = 9
+placeholder_text = "IP 127.0.0.1"
+
+[connection signal="pressed" from="Menu/HostBtn" to="." method="_on_host_btn_pressed"]
+[connection signal="pressed" from="Menu/JoinBtn" to="." method="_on_join_btn_pressed"]
